@@ -1,0 +1,64 @@
+"""Second check of the 41 local exclusions. Run beside check757_v3.py.
+This reuses trace generation, but verifies positive exclusion decisions
+with different set-partition and exact minimum transversal algorithms.
+It does not verify the graph-theoretic arguments in the manuscript.
+"""
+from collections import Counter
+from functools import cache
+import check757_v3 as v
+total=Counter()
+def parts(V):
+    if not V:
+        yield ()
+    else:
+        a=V&-V; rest=V^a
+        sub=rest
+        while True:
+            for other in parts(rest^sub):
+                yield (sub|a,)+other
+            if sub==0:break
+            sub=(sub-1)&rest
+def bits(i):
+    while i:
+        a=i&-i
+        yield a
+        i^=a
+def verify(edges):
+    masks=[sum(1<<x for x in e) for e in edges]
+    occ=Counter(t for mask in masks for t in bits(mask))
+    ext=sum(x for x in occ if occ[x]<3)
+    p=len(occ)-ext.bit_count()
+    @cache
+    def opt(unhit):
+        if not unhit:return 0
+        pivot=unhit[0]
+        return 1+min(opt(tuple(u for u in unhit if not u&x)) for x in bits(pivot))
+    @cache
+    def tau(S):
+        return opt(tuple(u for u in masks if not u&S))
+    for part in parts(ext):
+        cost=2850*p+3225*len(edges)-(len(part)-1)*1365
+        if cost>=13020*tau(0):continue
+        for assignment in range(1<<len(part)):
+            total["labels"]+=1
+            val=cost+assignment.bit_count()*4095
+            if val>=13020*tau(0): continue
+            light=[g for j,g in enumerate(part) if assignment&(1<<j)==0]
+            unusable=sum(x for x in bits(ext) if 13020*tau(x)<=val)
+            if unusable & sum(light):continue
+            choices=[(x|y) for i,g in enumerate(light) for h in light[:i] for x in bits(g) for y in bits(h)]
+            if any(val>=13020*tau(c) for c in choices):continue
+            if val+6945-4095>=13020*tau(0) and any((g&unusable&e).bit_count()>=2 for e in masks for g in part if g not in light):continue
+            return False
+    return True
+original=v.excluded
+def compare(E):
+    out=original(E)
+    if out:
+        assert verify(E), E
+        total["confirmed"]+=1
+    return out
+v.excluded=compare
+v.main()
+print(total)
+assert total["confirmed"]==41
