@@ -2,6 +2,22 @@
 
 [Home](../README.md) · [中文目录](../research/README.md) · [Short proof](../CHAIN.md)
 
+## Drafts under review · 17 December 2026
+
+[59R](../research/Erdos757_v59R.md) gives a proposed proof of a general $11/20$ lower bound. Sections 1–14 suffice to review that coefficient. In the progression hypergraph, let $c$ count components with an edge and $i$ isolated vertices. The draft first argues for $20h\ge 11N+4c+9i$. Sections 15–18 strengthen $4c$ to $5c$. The required subcubic estimate is derived within the draft using standard matching results. The theorem in *Forty two*, its small-slack classification, earlier drafts and Lean files are not premises.
+
+The [six examples](../checks/review59/witness59.json) in Section 19 can be checked independently. The table gives **upper bounds** on $f(N)$. Equality would follow from the strengthened lower bound in 59R.
+
+| $N$ | 56 | 76 | 96 | 116 | 136 | 156 |
+|---|---:|---:|---:|---:|---:|---:|
+| $h$ of the example | 32 | 43 | 54 | 65 | 76 | 87 |
+
+[60R](../research/Erdos757_v60R_subcubic.md) reworks the weights for maximum progression degree three. Its proposed coefficient $7922/14403$ applies only under that hypothesis.
+
+[61R](../research/Erdos757_v61R_reduction.md) assumes the two arguments above. It reduces a strict improvement for a larger combinatorial class to the absence of obstruction R. The linear case retains 204 possible orders from 37 to 4097 in steps of 20. The draft rules out exactly one repeated pair and leaves 19 of those orders through 397 for two repeated pairs. These counts refer to orders, not individual systems. A combinatorial obstruction need not be realizable over the reals.
+
+The [finite checks](REPRODUCIBILITY.md) were rerun against the review files. Independent review of the proofs is pending. The Lean work on earlier arguments does not certify these drafts.
+
 ## External inputs as of 14 December 2026
 
 - The [problem statement](https://www.erdosproblems.com/757) asks for the optimal uniform constant. The [5b catalogue](https://teorth.github.io/optimizationproblems/constants/5b.html) records additional work on this question.
@@ -9,7 +25,7 @@
 - [Ada Folio and Andre N., Pan Arabica Systems](https://www.erdosproblemaday.com/submission/zhd7uf) supply $h(A)\ge\lceil(6|A|+4)/11\rceil$ for nonempty admissible sets. The site reports a fresh Lean kernel check on 13 December. We use this as an external result. We did not rebuild their proof.
 - Other authors report additional bounds with different review status. For example [this project](https://itsdavis.com/solved-conjectures/results/erdos-757-sidon-subsets/) lists a written $95/174$ bound. The comparison here uses the specific reviewed inputs above and does not rank all claims.
 
-## What this edition adds
+## The chain and the earlier archive · 14 December 2026
 
 [CHAIN.md](../CHAIN.md) treats arbitrary subsets of the infinite chain, including subsets that skip layers. Sections 1–4 use just the displayed coordinates and finite tables. Section 5 uses the external lower bound for the unrestricted finite values. The table of coincidences makes no priority claim. For earlier computations see [Salavatov](https://hexagonmath.org/pdf/2612.01492v1) and the references there.
 
